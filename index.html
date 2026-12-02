@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mg nge Agent</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #07111f;
+      color: white;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 20px;
+      background: #101e32;
+      border-bottom: 1px solid #263c56;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 30px;
+    }
+
+    header h2 {
+      margin: 0;
+      color: #38bdf8;
+    }
+
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 35px 18px;
+    }
+
+    .welcome {
+      text-align: center;
+      margin: 55px 0 35px;
+    }
+
+    .robot {
+      font-size: 65px;
+    }
+
+    .welcome h1 {
+      color: #38bdf8;
+      font-size: 28px;
+    }
+
+    .welcome p {
+      color: #aabbd0;
+      line-height: 1.8;
+    }
+
+    #chat {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      padding: 13px 16px;
+      border-radius: 15px;
+      max-width: 85%;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .user {
+      background: #075985;
+      align-self: flex-end;
+    }
+
+    .bot {
+      background: #172b43;
+      align-self: flex-start;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 8px;
+      background: #132238;
+      padding: 10px;
+      border-radius: 15px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 16px;
+      padding: 10px;
+    }
+
+    button {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    button:active {
+      opacity: 0.7;
+    }
+
+    footer {
+      text-align: center;
+      color: #71849b;
+      padding: 35px 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🤖</div>
+  <div>
+    <h2>Mg nge Agent</h2>
+    <small>My Personal AI Assistant</small>
+  </div>
+</header>
+
+<main>
+  <section class="welcome">
+    <div class="robot">🤖</div>
+    <h1>မင်္ဂလာပါ!</h1>
+    <p>
+      ကျွန်တော်က Mg nge Agent ပါ။<br>
+      ဘာကူညီပေးရမလဲ?
+    </p>
+  </section>
+
+  <div id="chat"></div>
+
+  <div class="input-area">
+    <input
+      id="message"
+      type="text"
+      placeholder="ဒီမှာ စာရိုက်ပါ..."
+    >
+    <button onclick="sendMessage()">ပို့မယ်</button>
+  </div>
+</main>
+
+<footer>
+  © 2026 Mg nge Agent
+  <br>My Personal AI Assistant
+</footer>
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "message user";
+    userMessage.textContent = text;
+    chat.appendChild(userMessage);
+
+    const botMessage = document.createElement("div");
+    botMessage.className = "message bot";
+    botMessage.textContent =
+      "မင်္ဂလာပါ။ သင့်မေးခွန်းကို လက်ခံရရှိပါပြီ။ AI Brain ကို နောက်အဆင့်မှာ ချိတ်ဆက်သွားပါမယ်။";
+    chat.appendChild(botMessage);
+
+    input.value = "";
+  }
+
+  document.getElementById("message")
+    .addEventListener("keydown", function(event) {
+      if (event.key === "Enter") sendMessage();
+    });
+</script>
+
+</body>
+</html>
